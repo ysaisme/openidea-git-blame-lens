@@ -1,0 +1,151 @@
+{
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "title": "Enable Inline Blame",
+      "description": "Show Git blame annotations at the end of editor lines.",
+      "default": true
+    },
+    "language": {
+      "type": "string",
+      "title": "Blame content language",
+      "description": "Controls the language of inline relative time, hover card labels, copy buttons, and notifications.",
+      "presentation": "segmented",
+      "enum": ["auto", "zh", "en"],
+      "default": "zh",
+      "enumOptions": [
+        {
+          "value": "auto",
+          "label": "Follow IDE",
+          "description": "Match OpenIDEA's current display language"
+        },
+        {
+          "value": "zh",
+          "label": "Chinese",
+          "description": "Always display blame text and hover card in Chinese"
+        },
+        {
+          "value": "en",
+          "label": "English",
+          "description": "Always display blame text and hover card in English"
+        }
+      ]
+    },
+    "displayMode": {
+      "type": "string",
+      "title": "Display mode",
+      "presentation": "segmented",
+      "enum": ["current-line", "all-lines"],
+      "default": "current-line",
+      "enumOptions": [
+        {
+          "value": "current-line",
+          "label": "Current Line",
+          "description": "Show inline blame only on the active caret line"
+        },
+        {
+          "value": "all-lines",
+          "label": "All Lines",
+          "description": "Show inline blame at the end of every line in the file"
+        }
+      ]
+    },
+    "dateFormat": {
+      "type": "string",
+      "title": "Date format",
+      "group": "Format",
+      "presentation": "select",
+      "enum": ["relative", "date", "datetime"],
+      "default": "relative",
+      "enumOptions": [
+        {
+          "value": "relative",
+          "label": "Relative",
+          "description": "e.g. 3 days ago / 3 天前"
+        },
+        {
+          "value": "date",
+          "label": "Date (yyyy-MM-dd)",
+          "description": "e.g. 2026-12-12"
+        },
+        {
+          "value": "datetime",
+          "label": "Date & Time (yyyy-MM-dd HH:mm:ss)",
+          "description": "e.g. 2026-12-12 19:20:35"
+        }
+      ]
+    },
+    "timezoneOffset": {
+      "type": "integer",
+      "title": "Timezone offset (UTC hours)",
+      "group": "Format",
+      "description": "UTC offset in hours used to format dates and times (default +8).",
+      "presentation": "slider",
+      "minimum": -12,
+      "maximum": 14,
+      "step": 1,
+      "default": 8
+    },
+    "showHash": {
+      "type": "boolean",
+      "title": "Show short commit hash",
+      "group": "Format",
+      "description": "Include the 7-character commit hash before the author.",
+      "default": false
+    },
+    "showSummary": {
+      "type": "boolean",
+      "title": "Show commit summary",
+      "group": "Format",
+      "description": "Include the first line of the commit message after author and date.",
+      "default": true
+    },
+    "maxSummaryLength": {
+      "type": "integer",
+      "title": "Max summary length",
+      "group": "Format",
+      "presentation": "slider",
+      "minimum": 20,
+      "maximum": 120,
+      "step": 5,
+      "default": 50,
+      "when": {
+        "key": "showSummary",
+        "equals": true
+      }
+    },
+    "showUncommitted": {
+      "type": "boolean",
+      "title": "Show uncommitted lines",
+      "group": "Uncommitted Changes",
+      "description": "Display a label on lines that have not been committed yet.",
+      "default": true
+    },
+    "uncommittedText": {
+      "type": "string",
+      "title": "Uncommitted label",
+      "group": "Uncommitted Changes",
+      "description": "Custom label for uncommitted lines; leave blank to follow the blame content language.",
+      "default": "",
+      "when": {
+        "key": "showUncommitted",
+        "equals": true
+      }
+    },
+    "maxLinesInAllMode": {
+      "type": "integer",
+      "title": "Max annotated lines",
+      "group": "Performance",
+      "description": "Maximum number of lines annotated per file when Display mode is All Lines.",
+      "presentation": "slider",
+      "minimum": 100,
+      "maximum": 5000,
+      "step": 100,
+      "default": 2000,
+      "when": {
+        "key": "displayMode",
+        "equals": "all-lines"
+      }
+    }
+  }
+}

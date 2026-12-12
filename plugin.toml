@@ -1,0 +1,62 @@
+id = "iysaa.git-blame-lens"
+name = "Git Blame Lens"
+version = "0.1.0"
+description-file = "description.md"
+authors = ["IYsaa"]
+homepage = "https://github.com/ysaisme/openidea-git-blame-lens"
+license = "MIT"
+change-notes-file = "CHANGELOG.md"
+categories = ["vcs"]
+icon = "icon.svg"
+icon-dark = "icon_dark.svg"
+engines.openidea = "^1.21"
+wasm = "dist/plugin.wasm"
+activation = [
+  "on-event:editor-focused",
+  "on-event:file-opened",
+  "on-event:vcs-changed",
+  "on-event:settings-changed",
+  "on-command:*",
+]
+
+[capabilities]
+required = ["project.read", "editor.read", "vcs.read", "events", "storage", "clipboard"]
+
+[capabilities.reasons]
+"project.read" = "Locate open projects and attach end-of-line blame decorations to project files."
+"editor.read" = "Read the active editor's file path, line lengths, and cursor position."
+"vcs.read" = "Read Git blame and commit log details for files in the repository."
+"events" = "Update inline blame automatically when switching files, saving, committing, or moving the caret."
+"storage" = "Remember your toggle and display mode state across plugin idle reloads."
+"clipboard" = "Copy the commit ID from the hover card or command palette to your clipboard."
+
+[[contributes.commands]]
+id = "toggle"
+title = "Git Blame Lens: Toggle"
+category = "Git Blame Lens"
+
+[[contributes.commands]]
+id = "toggle-mode"
+title = "Git Blame Lens: Switch Current Line / All Lines"
+category = "Git Blame Lens"
+
+[[contributes.commands]]
+id = "refresh"
+title = "Git Blame Lens: Refresh"
+category = "Git Blame Lens"
+when = "editorFocus"
+
+[[contributes.commands]]
+id = "copy-commit"
+title = "Git Blame Lens: Copy Commit ID"
+category = "Git Blame Lens"
+when = "editorFocus"
+
+[[contributes.keymaps]]
+command = "toggle"
+key = "Alt+Shift+B"
+mac = "Alt+Shift+B"
+
+[contributes.settings]
+title = "Git Blame Lens"
+schema = "settings.schema.json"
