@@ -7,6 +7,8 @@
   "Git Blame Lens: Copy Commit ID": "Git Blame Lens：复制当前行 Commit ID",
   "Enable Inline Blame": "启用行尾 Inline Blame",
   "Show Git blame annotations at the end of editor lines.": "在编辑器行尾直接显示 Git Blame 提交标注。",
+  "Show hover card": "启用悬停详情悬浮窗",
+  "Show commit details and copy buttons when hovering over inline blame.": "鼠标悬停在行尾 Blame 上时显示详细提交信息卡片与复制按钮。",
   "Blame content language": "Blame 内容语言",
   "Controls the language of inline relative time, hover card labels, copy buttons, and notifications.": "控制行尾相对时间、悬停卡片、复制按钮与通知的语言。",
   "Chinese": "中文",

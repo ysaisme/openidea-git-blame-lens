@@ -720,6 +720,78 @@ mod tests {
     }
 
     #[test]
+    fn disable_hover_card_keeps_inline_text_without_hover_or_actions() {
+        let mock = setup_mock("zh-CN");
+        mock.set_setting("showHover", "false");
+        mock.set_setting("dateFormat", "\"date\"");
+        mock.open_editor(
+            "/project/main.rs",
+            "rust",
+            "line0\nline1\nline2",
+            &[(0, 0, 0, 0)],
+        );
+        mock.set_vcs_reads(sample_commits(), "/project/main.rs", sample_blame(), None);
+
+        let mut plugin = InlineBlame::default();
+        plugin.handle_events(
+            &[Event::EditorFocused(Some("/project/main.rs".into()))],
+            &mock.invocation(),
+        );
+
+        let decs = mock.actionable_decorations();
+        let committed = &decs.get(&(SET_ID.into(), "/project/main.rs".into())).unwrap()[0];
+        assert!(committed
+            .after
+            .as_deref()
+            .unwrap()
+            .contains("Alice, 2023-11-15"));
+        assert!(committed.hover.is_none());
+        assert!(committed.markdown_hover.is_none());
+        assert!(committed.actions.is_empty());
+
+        // Uncommitted line also suppresses hover card when showHover = false
+        plugin.handle_events(
+            &[Event::Other {
+                kind: "caret-moved".into(),
+                data: r#"{"path":"/project/main.rs","line":1,"col":0,"settled":true}"#.into(),
+            }],
+            &mock.invocation(),
+        );
+        let decs_uncommitted = mock.actionable_decorations();
+        let uncommitted = &decs_uncommitted
+            .get(&(SET_ID.into(), "/project/main.rs".into()))
+            .unwrap()[0];
+        assert_eq!(uncommitted.after.as_deref(), Some("   未提交"));
+        assert!(uncommitted.hover.is_none());
+        assert!(uncommitted.markdown_hover.is_none());
+        assert!(uncommitted.actions.is_empty());
+
+        // Turning showHover back on restores hover card and actions
+        mock.set_setting("showHover", "true");
+        plugin.handle_events(
+            &[Event::Other {
+                kind: "settings-changed".into(),
+                data: r#"["showHover"]"#.into(),
+            }],
+            &mock.invocation(),
+        );
+        plugin.handle_events(
+            &[Event::Other {
+                kind: "caret-moved".into(),
+                data: r#"{"path":"/project/main.rs","line":0,"col":0,"settled":true}"#.into(),
+            }],
+            &mock.invocation(),
+        );
+        let decs_on = mock.actionable_decorations();
+        let restored = &decs_on
+            .get(&(SET_ID.into(), "/project/main.rs".into()))
+            .unwrap()[0];
+        assert!(restored.hover.is_some());
+        assert!(restored.markdown_hover.is_some());
+        assert_eq!(restored.actions.len(), 2);
+    }
+
+    #[test]
     fn json_helpers_parse_escaped_paths_and_arrays() {
         let cm = parse_caret_moved(r#"{"settled":false,"col":4,"path":"/a/b\"c/file.rs","line":42}"#).unwrap();
         assert_eq!(cm.path, "/a/b\"c/file.rs");

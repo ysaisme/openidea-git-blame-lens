@@ -6,6 +6,12 @@
       "description": "Show Git blame annotations at the end of editor lines.",
       "default": true
     },
+    "showHover": {
+      "type": "boolean",
+      "title": "Show hover card",
+      "description": "Show commit details and copy buttons when hovering over inline blame.",
+      "default": true
+    },
     "language": {
       "type": "string",
       "title": "Blame content language",

@@ -1,6 +1,6 @@
 id = "iysaa.git-blame-lens"
 name = "Git Blame Lens"
-version = "0.1.0"
+version = "0.1.1"
 description-file = "description.md"
 authors = ["IYsaa"]
 homepage = "https://github.com/ysaisme/openidea-git-blame-lens"

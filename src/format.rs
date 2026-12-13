@@ -67,24 +67,30 @@ pub fn build_decoration(
             return None;
         }
         let label = format!("   {}", config.uncommitted_text);
-        let (plain_hover, md_hover) = if is_zh {
-            (
-                "本地未提交更改".to_string(),
-                "**本地未提交更改**  \n该行包含尚未提交到 Git 仓库的本地修改。".to_string(),
-            )
+        let (hover, markdown_hover) = if config.show_hover {
+            if is_zh {
+                (
+                    Some("本地未提交更改".to_string()),
+                    Some("**本地未提交更改**  \n该行包含尚未提交到 Git 仓库的本地修改。".to_string()),
+                )
+            } else {
+                (
+                    Some("Uncommitted local changes".to_string()),
+                    Some(
+                        "**Uncommitted local changes**  \nThis line has local edits not yet committed to Git."
+                            .to_string(),
+                    ),
+                )
+            }
         } else {
-            (
-                "Uncommitted local changes".to_string(),
-                "**Uncommitted local changes**  \nThis line has local edits not yet committed to Git."
-                    .to_string(),
-            )
+            (None, None)
         };
         return Some(ActionableDecoration {
             range: Range::new(at, at),
             style: "muted".into(),
-            hover: Some(plain_hover),
+            hover,
             after: Some(label),
-            markdown_hover: Some(md_hover),
+            markdown_hover,
             colors: None,
             actions: Vec::new(),
         });
@@ -148,6 +154,18 @@ pub fn build_decoration(
             after.push_str(" • ");
             after.push_str(&truncated);
         }
+    }
+
+    if !config.show_hover {
+        return Some(ActionableDecoration {
+            range: Range::new(at, at),
+            style: "muted".into(),
+            hover: None,
+            after: Some(after),
+            markdown_hover: None,
+            colors: None,
+            actions: Vec::new(),
+        });
     }
 
     // Exact yyyy-MM-dd HH:mm:ss + relative time for hover card

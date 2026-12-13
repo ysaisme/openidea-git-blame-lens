@@ -1,3 +1,8 @@
+### 0.1.1
+
+- 新增「启用悬停详情悬浮窗」(`showHover`) 配置开关，关闭后保留行尾 Blame 文本且不再弹出悬浮详情卡片
+- Added **Show hover card** (`showHover`) setting to toggle the inline blame hover details popup on or off
+
 ### 0.1.0
 
 - 支持当前行 / 全部行双模式行尾 Git Blame 展示

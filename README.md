@@ -7,7 +7,7 @@ An [OpenIDEA](https://openidea.sh) plugin by **IYsaa** that displays Git blame a
 ## Features / 功能特性
 
 - **Current Line & All Lines Modes / 双模式展示**: Shows inline blame on the active caret line by default to keep the editor clean, or switches to all lines with a single command or setting.
-- **Rich Markdown Hover Card / 悬停提交详情卡片**: Hover over any inline blame annotation to see the full commit subject, commit body, author & email, exact timestamp (`yyyy-MM-dd HH:mm:ss` + relative time), and full 40-character Commit ID.
+- **Rich Markdown Hover Card (Optional) / 悬停提交详情卡片（可关闭）**: Hover over any inline blame annotation to see the full commit subject, commit body, author & email, exact timestamp (`yyyy-MM-dd HH:mm:ss` + relative time), and full 40-character Commit ID — or disable the hover card in Settings while keeping inline text.
 - **One-Click Copy / 一键复制 Commit ID**: Built-in hover card buttons to copy the full Commit ID or 7-character short hash, plus a `Git Blame Lens: Copy Commit ID` command.
 - **Flexible Formatting & Timezone / 灵活的时间与格式配置**: Supports relative time, `yyyy-MM-dd`, `yyyy-MM-dd HH:mm:ss`, configurable UTC timezone offset, optional short hash, summary truncation, and customizable uncommitted labels.
 - **Bilingual Support / 中英文支持**: Standard OpenIDEA localization (`locales/zh-CN.json`, `description.zh-CN.md`, `CHANGELOG.zh-CN.md`) plus an independent **Blame content language** setting (`Follow IDE` / `Chinese` / `English`).

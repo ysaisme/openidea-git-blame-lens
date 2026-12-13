@@ -62,6 +62,7 @@ impl DisplayMode {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Config {
     pub enabled: bool,
+    pub show_hover: bool,
     pub language: Language,
     pub display_mode: DisplayMode,
     pub date_format: DateFormat,
@@ -83,6 +84,8 @@ impl Config {
         let enabled = enabled_override
             .or_else(|| host::setting_bool("enabled"))
             .unwrap_or(true);
+
+        let show_hover = host::setting_bool("showHover").unwrap_or(true);
 
         let language = host::setting_string("language")
             .map(|s| Language::from_str(&s))
@@ -128,6 +131,7 @@ impl Config {
 
         Self {
             enabled,
+            show_hover,
             language,
             display_mode,
             date_format,
